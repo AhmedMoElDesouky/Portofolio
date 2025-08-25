@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed El-Desouky - Senior iOS Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F8B133;
+            --primary-dark: #e6a02d;
+            --secondary: #FFEFD6;
+            --tertiary: #F6F7F8;
+            --dark: #21252B;
+            --light: #F6F7F8;
+            --gray: #888;
+            --surface: #282C34;
+            --card-bg: #2C313A;
+            --text: #F6F7F8;
+            --accent-1: #F8B133;
+            --accent-2: #FFEFD6;
+            --accent-3: #e6a02d;
+            --accent-4: #FFEFD6;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1A1E23 0%, #21252B 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(33, 37, 43, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary);
+            background: rgba(248, 177, 51, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: url('App_Icons/hero-background.jpg') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 30, 35, 0.85);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: #21252B;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(248, 177, 51, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--secondary);
+            color: var(--secondary);
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: #21252B;
+            box-shadow: 0 10px 20px rgba(255, 239, 214, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        /* Experience Section */
+        .experience-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .experience-card {
+            background: linear-gradient(145deg, var(--surface), var(--card-bg));
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(248, 177, 51, 0.05), transparent);
+            z-index: 0;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .experience-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-right: 20px;
+        }
+
+        .company-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .company-info {
+            flex: 1;
+        }
+
+        .company-name {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .location-date {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .location, .date {
+            display: flex;
+            align-items: center;
+            color: var(--tertiary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .location img, .date img {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+        }
+
+        .experience-description {
+            color: var(--text);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            padding-left: 20px;
+            border-left: 2px solid rgba(248, 177, 51, 0.3);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* إزالة الفلاتر من أيقونات المهارات */
+        .skill-card img {
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .skill-card p {
+            color: var(--gray);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 380px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            background: linear-gradient(145deg, var(--surface), var(--card-bg));
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .portfolio-img-container {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+        }
+
+        .portfolio-item img {
+            max-width: 80px;
+            max-height: 80px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .portfolio-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .portfolio-content p {
+            color: var(--text);
+            margin-bottom: 20px;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .portfolio-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #21252B;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(248, 177, 51, 0.3);
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .portfolio-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(248, 177, 51, 0.1);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid rgba(248, 177, 51, 0.3);
+        }
+
+        .portfolio-btn:hover {
+            background: var(--primary);
+            color: #21252B;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-top: 20px;
+        }
+
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details img {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--surface);
+            border-radius: 50%;
+            line-height: 50px;
+            color: var(--light);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #21252B;
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .experience-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .company-logo {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .location-date {
+                justify-content: center;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="App_Icons/mobile-icon.png" alt="Mobile Icon" style="width: 24px; height: 24px; margin-right: 10px;">
+                <span>Ahmed El-Desouky</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">
+                <img src="App_Icons/menu-icon.png" alt="Menu" style="width: 24px; height: 24px;">
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Senior iOS Developer</h1>
+            <p>Specialist in building innovative applications with over 5 years of experience in mobile solutions development</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-secondary">My Work</a>
+                <a href="#contact" class="btn">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Professional iOS developer with extensive experience in creating innovative applications and advanced technical solutions</p>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="App_Icons/profile.jpg" alt="Ahmed El-Desouky">
+                </div>
+                <div class="about-text">
+                    <h3>Professional iOS Developer with 5+ Years Experience</h3>
+                    <p>I am a professional iOS developer with over 5 years of experience in mobile app development and team leadership. I have a passion for creating innovative applications that provide exceptional user experiences.</p>
+                    <p>My expertise includes working with Swift, Combine, MVVM Architecture, RESTful APIs, and other modern technologies. I have developed and published over 20 applications on the App Store.</p>
+                    <p>I specialize in optimizing application performance and reducing memory usage, with a focus on delivering the highest quality standards in every project.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="App_Icons/Ahmed_El-Desouky_CV.pdf" class="btn" target="_blank" download>
+                            <img src="App_Icons/download-icon.png" alt="Download" style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;">Download CV
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" style="background: rgba(33, 37, 43, 0.7);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Work Experience</h2>
+                <p>A professional journey full of achievements and distinguished experiences</p>
+            </div>
+            <div class="experience-container">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div class="company-logo">
+                            <img src="App_Icons/desh-and-dez-logo.png" alt="Desh and Dez">
+                        </div>
+                        <div class="company-info">
+                            <h3 class="company-name">Desh and Dez</h3>
+                            <h4 class="job-title">Senior iOS Developer</h4>
+                            <div class="location-date">
+                                <span class="location"><img src="App_Icons/location-icon.png" alt="Location"> Dubai, UAE</span>
+                                <span class="date"><img src="App_Icons/calendar-icon.png" alt="Date"> Sep 2024 - Present</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="experience-description">Developing a social media app with advanced features using Swift Concurrency and Combine, reducing load times by 40%. Resolved image rendering bottlenecks by integrating Kingfisher with custom caching, reducing memory usage by 35%.</p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div class="company-logo">
+                            <img src="App_Icons/leo-tech-logo.png" alt="LEO TECH">
+                        </div>
+                        <div class="company-info">
+                            <h3 class="company-name">LEO TECH</h3>
+                            <h4 class="job-title">iOS Team Leader</h4>
+                            <div class="location-date">
+                                <span class="location"><img src="App_Icons/location-icon.png" alt="Location"> Jeddah, Saudi Arabia</span>
+                                <span class="date"><img src="App_Icons/calendar-icon.png" alt="Date"> Jan 2024 - Aug 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="experience-description">Led iOS development for innovative ride-hailing applications approved by the Transport General Authority. Implemented modern user interfaces with advanced features like multiple payment options and wallet integrations.</p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div class="company-logo">
+                            <img src="App_Icons/aait-logo.png" alt="AAIT">
+                        </div>
+                        <div class="company-info">
+                            <h3 class="company-name">AAIT</h3>
+                            <h4 class="job-title">Senior iOS Developer</h4>
+                            <div class="location-date">
+                                <span class="location"><img src="App_Icons/location-icon.png" alt="Location"> Mansoura, Egypt</span>
+                                <span class="date"><img src="App_Icons/calendar-icon.png" alt="Date"> Jun 2022 - Feb 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="experience-description">Scaled 10+ apps to production, including Saudi Railways Lost & Found System, Liyakun (Healthcare app), Dagega Guest (award-winning ride-hailing app). Mentored 10+ junior developers in Swift Concurrency and MVVM best practices.</p>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div class="company-logo">
+                            <img src="App_Icons/yisweb-logo.png" alt="YISWEB">
+                        </div>
+                        <div class="company-info">
+                            <h3 class="company-name">YISWEB</h3>
+                            <h4 class="job-title">iOS Developer</h4>
+                            <div class="location-date">
+                                <span class="location"><img src="App_Icons/location-icon.png" alt="Location"> Cairo, Egypt</span>
+                                <span class="date"><img src="App_Icons/calendar-icon.png" alt="Date"> Dec 2020 - Jul 2022</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="experience-description">Designed and developed multiple iOS applications including HOST (hotel booking platform), Right Target (restaurant delivery app), Jurnitk+ (wholesale marketplace), and Yalla Workout (fitness app).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+                <p>The technical skill set I possess and use in application development</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <img src="App_Icons/swift-icon.png" alt="Swift" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>Swift & SwiftUI</h3>
+                    <p>Advanced experience in developing applications using Swift and SwiftUI with deep understanding of the latest features and tools.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="App_Icons/ios-icon.png" alt="iOS" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>iOS Development</h3>
+                    <p>Building high-quality iOS applications from design to App Store deployment while adhering to Apple's guidelines.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="App_Icons/architecture-icon.png" alt="Architecture" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>MVVM Architecture</h3>
+                    <p>Designing and implementing maintainable and scalable software architecture using MVVM pattern with Combine.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="App_Icons/database-icon.png" alt="Database" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>Core Data & Realm</h3>
+                    <p>Efficient local data management using Core Data and Realm for application databases.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="App_Icons/api-icon.png" alt="API" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>RESTful APIs</h3>
+                    <p>Integration of RESTful APIs with focus on efficiency, security and error handling.</p>
+                </div>
+                <div class="skill-card">
+                    <img src="App_Icons/design-icon.png" alt="Design" style="width: 48px; height: 48px; margin-bottom: 20px;">
+                    <h3>UI/UX Design</h3>
+                    <p>Creating intuitive and engaging user interfaces while complying with Apple's Human Interface Guidelines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background: rgba(33, 37, 43, 0.7);">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Portfolio</h2>
+                <p>A collection of prominent applications I have developed and published</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <span class="portfolio-badge">Featured</span>
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/saudi-railways.png" alt="Saudi Railways Lost & Found">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Saudi Railways Lost & Found</h3>
+                        <p>Official app for train station employees to report lost passenger belongings and unidentified items.</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/eg/app/lost-found/id6463024391" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/taxi-awamer.png" alt="Taxi Awamer">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Taxi Awamer</h3>
+                        <p>Ride-hailing application with advanced features and multiple payment options.</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/iq/app/%D8%AA%D8%A7%D9%83%D8%B3%D9%8A-%D8%A7%D9%88%D8%A7%D9%85%D8%B1/id1493113925" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/go-now.png" alt="Go Now">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Go Now</h3>
+                        <p>On-demand service application with real-time tracking and multiple service options.</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/eg/app/go-now-app/id6477761982" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/liyakun-doctor.png" alt="Liyakun Doctor">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Liyakun Doctor</h3>
+                        <p>Healthcare application with video/voice consultation and OpenTalk integration (5K+ downloads).</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/eg/app/liyakun-doctor-%D9%84%D9%8A%D9%83%D9%86-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1/id6447956066" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/ta3lim.png" alt="Ta3lim">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Ta3lim</h3>
+                        <p>Educational platform with comprehensive learning resources and interactive features.</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/eg/app/ta3lim-es/id6470132362" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img-container">
+                        <img src="App_Icons/arrive.png" alt="Arrive">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Arrive</h3>
+                        <p>Ride-hailing application with seamless user experience and multiple vehicle options.</p>
+                        <div class="portfolio-actions">
+                            <a href="https://apps.apple.com/eg/app/arrive/id6443904627" class="portfolio-btn" target="_blank">View App</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>Feel free to reach out for any inquiries or job opportunities</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>I'm available for freelance projects. If you have any questions or need app development, don't hesitate to contact me.</p>
+                    <div class="contact-details">
+                        <p><img src="App_Icons/phone-icon.png" alt="Phone" style="width: 20px; height: 20px; margin-right: 10px;"> +20 1066461888</p>
+                        <p><img src="App_Icons/email-icon.png" alt="Email" style="width: 20px; height: 20px; margin-right: 10px;"> ahmedmoeldesouky@gmail.com</p>
+                        <p><img src="App_Icons/location-icon.png" alt="Location" style="width: 20px; height: 20px; margin-right: 10px;"> Cairo, Egypt</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Enter your message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/ahmed-el-desouky-456a00176/" target="_blank">
+                    <img src="App_Icons/linkedin-icon.png" alt="LinkedIn" style="width: 24px; height: 24px;">
+                </a>
+                <a href="https://github.com/AhmedMoElDesouky" target="_blank">
+                    <img src="App_Icons/github-icon.png" alt="GitHub" style="width: 24px; height: 24px;">
+                </a>
+            </div>
+            <p>© 2025 Ahmed El-Desouky. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // Update active class
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const nav = document.querySelector('nav ul');
+            const isVisible = nav.style.display === 'flex';
+            nav.style.display = isVisible ? 'none' : 'flex';
+            nav.style.position = isVisible ? 'static' : 'absolute';
+            nav.style.top = isVisible ? 'auto' : '100%';
+            nav.style.left = isVisible ? 'auto' : '0';
+            nav.style.right = isVisible ? 'auto' : '0';
+            nav.style.backgroundColor = isVisible ? 'transparent' : 'var(--surface)';
+            nav.style.flexDirection = isVisible ? 'row' : 'column';
+            nav.style.padding = isVisible ? '0' : '20px';
+            nav.style.borderRadius = isVisible ? '0' : '0 0 15px 15px';
+        }
+
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                if (name && email && message) {
+                    // Send email using mailto link
+                    const subject = `Message from ${name} - Portfolio Contact`;
+                    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
+
+                    window.location.href = `mailto:ahmedmoeldesouky@gmail.com?subject=${subject}&body=${body}`;
+
+                    // Reset form
+                    contactForm.reset();
+
+                    // Show success message
+                    alert('Thank you! Your message has been sent successfully.');
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            });
+        }
+
+        // Update active navigation on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop && window.pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
